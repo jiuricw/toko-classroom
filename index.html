@@ -1,0 +1,10 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Toko 课堂 · 咖啡店的保本点</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#faf8f0;color:#193f38;font:16px/1.65 system-ui}main{max-width:880px;margin:auto;padding:18px}header{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}b{font: bold 24px Georgia}small{color:#866135}video{width:100%;aspect-ratio:16/9;background:#122c28;border-radius:14px}h1{font-size:clamp(22px,5vw,34px);margin:15px 0 5px}p{margin:6px 0 18px}section{border-top:1px solid #ccd6c9;padding-top:15px}form{display:flex;gap:8px}button,input{border-radius:10px;padding:12px;font:inherit}button{background:#165f50;color:white;border:none;cursor:pointer}input{min-width:0;flex:1;border:1px solid #9ab5ad}output{display:block;margin:12px 0;color:#955022}summary{cursor:pointer}footer{margin-top:30px;color:#61736b;font-size:13px}</style>
+<main><header><b>Toko 课堂</b><small>管理会计　/　01</small></header>
+<video controls playsinline preload="none" poster="cover.jpg" src="lesson.mp4" aria-label="咖啡店案例讲解"></video>
+<h1>每天卖多少杯咖啡才能保本？</h1><p>每杯卖 20 元，原料等变动成本为 8 元。每天还要付 3,600 元固定成本。</p>
+<section><small>随堂练习</small><p>你是今天的店长，算算至少要卖多少杯？</p>
+<form><input required aria-label="每天销量" type="number" min="0" inputmode="numeric" placeholder="输入杯数"><button>检查答案</button></form><output aria-live="polite"></output>
+<details><summary>看看怎么算</summary><p>每卖一杯，能拿出 20 − 8 = 12 元抵扣固定成本。3,600 ÷ 12 = 300 杯，刚好收支相抵。</p></details></section>
+<footer>Toko 4.7 · 手机体验版　录制讲解与互动练习</footer></main>
+<script>document.querySelector('form').onsubmit=e=>{e.preventDefault();let n=e.target.elements[0].valueAsNumber,d=n*12-3600;document.querySelector('output').textContent=n===300?'答对了！300 杯正好保本。从第 301 杯开始，每多卖一杯，利润就增加 12 元。':n===180?'你用售价去除固定成本了。先减掉每杯 8 元的成本，再试一次。':d<0?'还差 '+(-d)+' 元才能保本。每多卖一杯能补上 12 元。':'已经盈利 '+d+' 元了。试着减少杯数，让利润刚好等于零。'}</script></html>
