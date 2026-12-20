@@ -1,0 +1,56 @@
+*{box-sizing:border-box}
+:root{--ink:#193d35;--gold:#95612f;--forest:#155b4e;--paper:#fbfaf5;--line:#d7dfd4}
+body{margin:auto;background:var(--paper);color:var(--ink);font:16px/1.7 system-ui,"Microsoft Yahei",sans-serif;width:min(1160px,90vw)}
+a{color:inherit;text-decoration:none}
+header,.brand,.join,footer,figcaption,form,label{display:flex;align-items:center}
+header,footer,figcaption{justify-content:space-between}
+header{height:88px;border-bottom:1px solid var(--line)}
+.brand{gap:8px;font-size:18px;font-weight:700}
+.brand strong{font:bold 32px/1 Georgia;letter-spacing:-.04em;margin-left:2px}
+.help,small,figcaption,footer{font-size:14px;color:#536b60}
+.help:hover,summary:hover{color:#137967}
+.intro,.exercise{display:grid;align-items:center}
+.intro{padding:clamp(32px,5.8vw,82px) 0;grid-template-columns: .82fr 1.38fr;gap:5%}
+.overline{display:flex;align-items:center;gap:.8em;color:var(--gold);font-size:14px;letter-spacing:.14em;font-weight:600}
+.overline:before{display:block;content:"";height:2px;width:27px;background:#be894e}
+h1,h2{font-family:Georgia,"Songti SC","STSong","SimSun",serif;line-height:1.35;letter-spacing:-.03em;margin:14px 0}
+h1{font-size:clamp(33px,3.4vw,48px)}
+h2{font-size:clamp(24px,2.2vw,31px)}
+p{margin:0;color:#486258;line-height:1.95}
+.welcome p{max-width:23em;font-size:17px}
+.join,button{font:inherit;cursor:pointer}
+.join,form button{color:#fff;background:var(--forest);border:0;font-weight:600;border-radius:12px;justify-content:center}
+.join{padding:14px 23px;width:fit-content;gap:36px;margin:30px 0 9px}
+.join span{font-size:22px;font-weight:400;line-height:1}
+.join[aria-disabled]{opacity:.6;pointer-events:none}
+.join:hover,form button:hover{background:#10493d}
+video{width:100%;display:block;aspect-ratio:16/9;border-radius:18px;box-shadow:0 16px 28px -24px #132e16a6;background:#d9daca}
+figure{margin:0;min-width:0}
+figcaption{margin-top:12px;font-variant-numeric:tabular-nums;font-size:13px}
+.exercise{grid-template-columns:1fr .78fr;gap:7%;padding:clamp(24px,3.8vw,50px);border-radius:21px;background:#edf2e9}
+form{gap:12px}
+label{border-radius:12px;background:white;padding:12px 15px;min-width:0;border:1px solid #c9d5c9;gap:6px;flex:1}
+label:focus-within{outline:2px solid #548f7b}
+input{border:0;font:inherit;min-width:0;flex:1;color:var(--ink);outline:0;background:transparent}
+form button{padding:13px 20px;white-space:nowrap}
+output{display:block;margin-top:12px;color:#814e24}
+summary{cursor:pointer;font-size:15px;color:var(--forest);font-weight:600}
+details p{margin-top:9px}
+#how{margin:34px 0}
+#how li{padding:5px 0}
+#refresh{font-weight:600;color:var(--forest);background:none;border:0;text-decoration:underline}
+footer{padding:22px 0;border-top:1px solid var(--line);font-size:13px}
+@media(max-width:860px){
+ body{width:min(92vw,650px)}
+ header{height:68px}.brand strong{font-size:26px}.brand img{width:32px;height:32px}.brand{font-size:16px}
+ .intro,.exercise{grid-template-columns:1fr;gap:24px}
+ .intro{padding:28px 0 24px}
+ h1{font-size:clamp(30px,7.8vw,38px);margin:6px 0}
+ .welcome p{max-width:none;font-size:15px;line-height:1.8}
+ .join{width:100%;padding:12px 15px;margin:19px 0 6px;gap:15px}
+ small{display:block;text-align:center;font-size:13px}
+ .overline{font-size:12px}video{border-radius:13px}figcaption{margin-top:8px}
+ .exercise{padding:20px;gap:18px}.exercise h2{margin:8px 0;font-size:23px}.exercise p{line-height:1.65;font-size:15px}
+ form button{padding:12px 15px}form{gap:8px}label{padding:11px 12px}
+ #how{margin:24px 0}
+}
