@@ -4,52 +4,60 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
-<meta name="theme-color" content="#f9f8f2">
-<title>Toko 课堂 · 在线教室</title>
-<link rel="icon" href="./toko.svg">
-<link rel="stylesheet" href="./room.css">
-<script defer src="./entry.js"></script>
+<meta name="theme-color" content="#ffffff">
+<title>DigiHuman · Toko 在线课堂</title>
+<link rel="icon" href="./toko.svg?v=dh1">
+<link rel="stylesheet" href="./room.css?v=dh1">
+<script defer src="./entry.js?v=dh1"></script>
 </head>
 <body>
-<header>
-  <a class="brand" href="./"><img src="./toko.svg" width="38" height="38" alt=""><strong>Toko</strong>课堂</a>
-  <a class="help" href="#how">如何连接<span aria-hidden="true"> ↓</span></a>
-</header>
-<main>
-  <section class="intro">
-    <div class="welcome">
-      <div class="overline">在线教室</div>
-      <h1>和 Toko 一起上课</h1>
-      <p>输入主题或导入资料，生成可编辑的课件。让 Toko 边讲边画，再根据学生的回答讲解难点。</p>
-      <a class="join" id="join" aria-disabled="true">正在连接… <span aria-hidden="true">↗</span></a>
-      <small id="state" role="status">正在获取课堂入口…</small>
+<header><div class="wrap">
+  <a class="brand" aria-label="DigiHuman 数字人软件" href="./"><img src="./toko.svg?v=dh1#brand" width="157" height="38" alt="DigiHuman"></a>
+  <a class="help" href="#how"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4 2.83c-1 .4-1 1.15-1 1.67m0 3v.1"/></svg>连接帮助</a>
+  <a class="join" id="join" aria-disabled="true"><span>正在连接</span><svg viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+</div></header>
+<main class="wrap">
+  <div class="status" role="status"><i></i><span id="state">检查授课电脑…</span></div>
+  <section class="lesson" aria-label="体验课">
+    <div class="classroom">
+      <div class="subject">管理会计<span>/</span>体验课</div>
+      <h1>咖啡店的盈亏平衡点</h1>
+      <figure>
+        <video id="lesson" playsinline preload="none" controls poster="./cover.jpg" src="./lesson.mp4" aria-label="Toko 讲解咖啡店的保本问题"><track kind="captions" label="中文" srclang="zh" src="./lesson.vtt"></video>
+        <button id="watch" hidden aria-label="播放体验课"><svg viewBox="0 0 24 24"><path d="m8 5 11 7-11 7Z"/></svg><span>播放&nbsp; 00:21</span></button>
+      </figure>
+      <p class="byline">Toko 老师<span>案例数据为教学假设</span></p>
     </div>
-    <figure>
-      <video id="lesson" controls playsinline preload="none" poster="./cover.jpg" src="./lesson.mp4" aria-label="咖啡店保本问题示范讲解"><track kind="captions" label="中文" srclang="zh" src="./lesson.vtt"></video>
-      <figcaption><span>公开体验课　·　管理会计</span><span>00:21</span></figcaption>
-    </figure>
-  </section>
-  <section class="exercise">
-    <div><div class="overline">随堂练习</div>
-      <h2>咖啡店每天卖多少杯才能保本？</h2>
-      <p>每杯售价 20 元，变动成本 8 元。假设每天固定成本 3,600 元，只售卖这一种咖啡。</p>
-    </div>
-    <div class="answer">
-      <form><label><input required aria-label="每天销量" type="number" min="0" max="100000000" step="1" inputmode="numeric" placeholder="输入销量"><span>杯</span></label>
+    <section class="exercise">
+      <div class="subject"><svg viewBox="0 0 24 24"><path d="m5 14 11-11 4 4-11 11-5 1 1-5ZM13 6l4 4M13 20h8"/></svg>随堂练习</div>
+      <h2>每天卖多少杯咖啡，<br>才能刚好保本？</h2>
+      <dl>
+        <div><dt>每杯售价</dt><dd>20 <small>元</small></dd></div>
+        <div><dt>每杯变动成本</dt><dd>8 <small>元</small></dd></div>
+        <div><dt>每天固定成本</dt><dd>3,600 <small>元</small></dd></div>
+      </dl>
+      <form><label><input required aria-label="每天销量" type="number" min="0" max="100000000" step="1" inputmode="numeric" placeholder="填写销量"><span>杯</span></label>
       <button>检查答案</button></form>
       <output aria-live="polite"></output>
-      <details><summary>查看计算过程</summary><p>每杯可用于抵扣固定成本的金额为 20 − 8 = 12 元。3,600 ÷ 12 = 300 杯，刚好收支相抵。</p></details>
+      <details><summary>查看解法</summary><p>每杯卖 20 元，扣掉 8 元成本，还能留下 12 元。要补上每天 3,600 元的固定开支，就要卖出 3,600 ÷ 12 = 300 杯。</p></details>
+    </section>
+  </section>
+  <section class="trial" aria-label="调整咖啡店的销量">
+    <div class="trialTitle"><h2>如果今天多卖几杯呢？</h2><p>拖动滑块，看看一天能赚多少钱。</p></div>
+    <div class="slider"><div class="figures"><label for="sales">每天销量</label><b id="quantity">350 杯</b></div>
+      <input type="range" id="sales" min="0" max="600" step="1" value="350"><div class="ticks"><span>0</span><span>600 杯</span></div>
     </div>
+    <div class="result"><span id="kind">当天利润</span><b id="net">600 <small>元</small></b></div>
   </section>
   <details id="how">
-    <summary>手机怎样连接授课电脑？</summary>
-    <ol><li>在电脑上双击 Toko4 文件夹中的「在线课堂.cmd」，保持电脑开机联网。</li>
-    <li>用手机相机扫描电脑显示的二维码。也可以点本页的「进入在线课堂」，输入电脑上的访问码。二维码和访问码仅供授课人使用。</li>
-    <li>入口变更时，<button id="refresh">刷新课堂地址</button>。若本页加载缓慢，请直接扫描电脑上的二维码。</li>
-    <li>电脑上双击「在线课件库.cmd」可使用同一批已保存的课件。平时使用的私人课件库保持独立。</li>
-    <li>外网慢时，在同一个可信家庭 Wi-Fi 下打开「同网直连.cmd」，扫码访问在线课件库。直连为 HTTP 明文传输，请勿在公共网络中使用。</li></ol>
+    <summary>如何连接授课电脑？</summary>
+    <ol><li>在授课电脑上打开「在线课堂.cmd」，保持电脑开机联网。</li>
+    <li>用手机相机扫描电脑显示的二维码，或点本页右上角「进入课堂」，填写电脑上的访问码。只有授课人可以使用这两种方式。</li>
+    <li>如果电脑重启过，请<button id="refresh">刷新课堂地址</button>。网络慢时，直接扫描电脑上的二维码。</li>
+    <li>电脑上打开「在线课件库.cmd」，可以继续使用手机上保存的课件。</li>
+    <li>在可信的家庭 Wi-Fi 下，还可以打开「同网直连.cmd」扫码连接。直连使用明文 HTTP，请勿在公共网络中使用。</li></ol>
   </details>
 </main>
-<footer>Toko 课堂　·　4.8<span>公开体验无需登录</span></footer>
+<footer class="wrap">DigiHuman 数字人软件<span>Toko 课堂</span></footer>
 </body>
 </html>
