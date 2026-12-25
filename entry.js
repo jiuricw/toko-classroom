@@ -35,7 +35,7 @@ async function check(){
  updateConnection()
  const tryHost=async address=>{
   if(!linked.test(address))throw Error('invalid host')
-  const health=await get(address+'/healthz',6000)
+  const health=await get(address+'/healthz',10500)
   if(health.service!=='toko'||health.showcase!==1)throw Error('unexpected service')
   return address
  }
@@ -243,7 +243,7 @@ quiz.onsubmit=async e=>{
  feedback.textContent='正在验算…'
  let result=fallback(p,Number(value))
  if(origin)try{
-  const r=await get(origin+'/demo/grade/'+p+'/'+Number(value),3200)
+  const r=await get(origin+'/demo/grade/'+p+'/'+Number(value),4400)
   if(r.correct===result.correct&&typeof r.feedback==='string'&&r.feedback.length<220)result=r
  }catch{}
  if(token!==id)return
@@ -292,7 +292,7 @@ $('download').onclick=async()=>{
  $('fileStatus').textContent='正在准备课件…'
  try{
   if(origin)try{
-   const blob=await get(origin+'/demo/deck/'+file,6500,true)
+   const blob=await get(origin+'/demo/deck/'+file,9200,true)
    objectURL=URL.createObjectURL(blob)
   }catch{}
   anchor.href=objectURL||'./'+file;anchor.download=name
