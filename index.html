@@ -2,62 +2,191 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
-<meta name="theme-color" content="#ffffff">
-<title>DigiHuman · Toko 在线课堂</title>
-<link rel="icon" href="./toko.svg?v=dh1">
-<link rel="stylesheet" href="./room.css?v=dh1">
-<script defer src="./entry.js?v=dh1"></script>
+<meta name="theme-color" content="#fbfaf5">
+<meta name="description" content="认识 EcoMan 经管数字人老师 Toko，跟她学一节咖啡店保本课，试试互动板书、随堂答疑和练习，下载可编辑的经管课件。">
+<title>EcoMan · Toko 数字人课堂</title>
+<link rel="icon" href="./toko.svg?v=5">
+<link rel="preload" href="./lake.webp" as="image">
+<link rel="stylesheet" href="./room.css?v=5a">
+<script defer src="./entry.js?v=5a"></script>
 </head>
-<body>
-<header><div class="wrap">
-  <a class="brand" aria-label="DigiHuman 数字人软件" href="./"><img src="./toko.svg?v=dh1#brand" width="157" height="38" alt="DigiHuman"></a>
-  <a class="help" href="#how"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4 2.83c-1 .4-1 1.15-1 1.67m0 3v.1"/></svg>连接帮助</a>
-  <a class="join" id="join" aria-disabled="true"><span>正在连接</span><svg viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
-</div></header>
-<main class="wrap">
-  <div class="status" role="status"><i></i><span id="state">检查授课电脑…</span></div>
-  <section class="lesson" aria-label="体验课">
-    <div class="classroom">
-      <div class="subject">管理会计<span>/</span>体验课</div>
-      <h1>咖啡店的盈亏平衡点</h1>
-      <figure>
-        <video id="lesson" playsinline preload="none" controls poster="./cover.jpg" src="./lesson.mp4" aria-label="Toko 讲解咖啡店的保本问题"><track kind="captions" label="中文" srclang="zh" src="./lesson.vtt"></video>
-        <button id="watch" hidden aria-label="播放体验课"><svg viewBox="0 0 24 24"><path d="m8 5 11 7-11 7Z"/></svg><span>播放&nbsp; 00:21</span></button>
-      </figure>
-      <p class="byline">Toko 老师<span>案例数据为教学假设</span></p>
-    </div>
-    <section class="exercise">
-      <div class="subject"><svg viewBox="0 0 24 24"><path d="m5 14 11-11 4 4-11 11-5 1 1-5ZM13 6l4 4M13 20h8"/></svg>随堂练习</div>
-      <h2>每天卖多少杯咖啡，<br>才能刚好保本？</h2>
-      <dl>
-        <div><dt>每杯售价</dt><dd>20 <small>元</small></dd></div>
-        <div><dt>每杯变动成本</dt><dd>8 <small>元</small></dd></div>
-        <div><dt>每天固定成本</dt><dd>3,600 <small>元</small></dd></div>
-      </dl>
-      <form><label><input required aria-label="每天销量" type="number" min="0" max="100000000" step="1" inputmode="numeric" placeholder="填写销量"><span>杯</span></label>
-      <button>检查答案</button></form>
-      <output aria-live="polite"></output>
-      <details><summary>查看解法</summary><p>每杯卖 20 元，扣掉 8 元成本，还能留下 12 元。要补上每天 3,600 元的固定开支，就要卖出 3,600 ÷ 12 = 300 杯。</p></details>
-    </section>
+<body id="home">
+<svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
+ <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+ <symbol id="right" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+ <symbol id="play" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M6 4.9Q6 2 8.6 3.5l12 7.1q2.3 1.4 0 2.8l-12 7.1Q6 22 6 19.1Z"/></symbol>
+ <symbol id="down" viewBox="0 0 24 24"><path d="M12 4v16m-7-7 7 7 7-7"/></symbol>
+ <symbol id="listen" viewBox="0 0 24 24"><path d="M4 9h3l6-5v16l-6-5H4zm12-1q3 4 0 8m3-11q5 7 0 14"/></symbol>
+ <symbol id="save" viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M3 15v5h18v-5"/></symbol>
+ <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+ <symbol id="leaf" viewBox="0 0 32 32"><path d="M6 25Q-1 9 27 5Q28 28 6 25ZM3 29 21 12"/></symbol>
+</svg>
+<header>
+ <div class="wrap top">
+  <a class="brand" href="#home" aria-label="EcoMan 首页"><img src="./toko.svg?v=5#brand" width="157" height="38" alt="EcoMan"></a>
+  <nav id="menu" aria-label="主导航"><a href="#home" aria-current="location">首页</a><a href="#experience">课堂体验</a><a href="#studio">课件工坊</a><a href="#help">常见问题</a></nav>
+  <div class="actions">
+   <button class="status" data-connect><i></i><span>检查连接</span></button>
+   <a href="#help" class="btn primary join" data-join>进入课堂 <svg><use href="#out"/></svg></a>
+   <button class="mobileMenu" id="menuButton" aria-expanded="false" aria-controls="menu" aria-label="菜单"><svg viewBox="0 0 24 24"><path d="M2 6h20M2 12h20M2 18h20"/></svg></button>
+  </div>
+ </div>
+</header>
+<main>
+<section class="hero" aria-labelledby="hello">
+ <div class="wrap scene">
+  <img id="teacher" src="./teacher.webp" alt="身着深绿西装的数字人老师 Toko" width="1160" height="1440" fetchpriority="high">
+  <div class="intro">
+   <div class="eyebrow"><span class="line"></span>ECOMAN 5.0 <b>经管数字课堂</b></div>
+   <h1 id="hello">你好，我是 <em>Toko<svg aria-hidden="true" viewBox="0 0 180 16"><path d="M2 14Q58 -3 172 6L178 9Q73 4 2 16Z" fill="currentColor" stroke="none"/></svg></em><br>你的数字人老师</h1>
+   <p>从一杯咖啡的成本，讲到一家店的盈亏。<br>我会边讲边画，你可以随时打断我，问个明白。</p>
+   <div class="heroActions">
+    <button class="btn primary" id="watch"><svg><use href="#play"/></svg>观看示范课</button>
+    <a class="btn outline" href="#experience">探索功能 <svg><use href="#down"/></svg></a>
+   </div>
+  </div>
+  <button class="voice" data-sound="welcome" aria-pressed="false">
+   <span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span>听听我的声音</span>
+  </button>
+  <span class="sr" id="voiceStatus" role="status"></span>
+ </div>
+</section>
+
+<section id="experience" aria-label="互动课堂体验">
+ <div class="tabs">
+  <div class="wrap featureRow" role="tablist" aria-label="课堂功能">
+   <button id="tab-0" role="tab" aria-selected="true" aria-controls="panel-0">
+    <svg viewBox="0 0 52 52"><circle cx="27" cy="26" r="22"/><rect x="10" y="10" width="32" height="25" rx="3"/><path d="M26 35v7m-9 0h18M23 17l9 5.5L23 28Z"/></svg>
+    <span>数字人授课<small>语音与动作同步</small></span>
+   </button>
+   <button id="tab-1" role="tab" aria-selected="false" aria-controls="panel-1" tabindex="-1">
+    <svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="22"/><path d="M39 20v-9H11v23h13M9 11h32m-32 23h14m2 0-4 8m4-8 3 8M16 26l6-7 4 4 6-5m-4 0h4v4"/><path d="m29 37 1-5 11-11 4 4-11 11-5 1zm9-13 4 4"/></svg>
+    <span>智能板书<small>图表实时推演</small></span>
+   </button>
+   <button id="tab-2" role="tab" aria-selected="false" aria-controls="panel-2" tabindex="-1">
+    <svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="22"/><path d="M28 30H17l-6 5v-6q-3-1-3-5v-9q0-5 5-5h16q5 0 5 5v10q0 5-6 5ZM38 20q5 0 5 5v15l-6-4H23q-3 0-4-3"/><path d="M18 17a3.6 3.2 0 1 1 5 3q-2 1-2 2m0 3v.1"/></svg>
+    <span>随堂答疑<small>随时提问与追问</small></span>
+   </button>
+   <button id="tab-3" role="tab" aria-selected="false" aria-controls="panel-3" tabindex="-1">
+    <svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="22"/><path d="M33 12h3q4 0 4 4v21q0 4-4 4H16q-4 0-4-4V16q0-4 4-4h3"/><rect x="20" y="9" width="12" height="6" rx="2"/><path d="m19 27 5 5 10-11"/></svg>
+    <span>互动练习<small>错因分析与变式</small></span>
+   </button>
+   <button id="tab-4" role="tab" aria-selected="false" aria-controls="panel-4" tabindex="-1">
+    <svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="22"/><path d="M11 11v29h31M18 34v-6m8 6V23m8 11V22M16 21l8-6 6 2 10-8m-7 0h7v7"/></svg>
+    <span>学习报告<small>回顾掌握情况</small></span>
+   </button>
+  </div>
+ </div>
+
+ <div class="wrap lab">
+  <section class="panel" role="tabpanel" id="panel-0" aria-labelledby="tab-0">
+   <div class="theater">
+    <video id="lesson" controls playsinline preload="none" poster="./cover.jpg" src="./lesson.mp4" aria-label="咖啡店的盈亏平衡点课堂实录"><track kind="captions" srclang="zh" src="./lesson.vtt" label="中文"></video>
+    <button id="screenPlay" aria-label="播放课堂实录"><svg><use href="#play"/></svg></button>
+    <span class="duration">00:21</span>
+   </div>
+   <div class="copy">
+    <div class="tag">管理会计 <span>/</span> 课堂实录</div>
+    <h2>每天卖多少杯咖啡，<br>才能刚好保本？</h2>
+    <p>今天你来当店长。Toko 会在三维教室里讲解，手势指向板书重点。先听她介绍这家店的收支，再自己动手算一算。</p>
+    <div class="figures"><div>每杯售价<strong>20 <small>元</small></strong></div><div>每杯变动成本<strong>8 <small>元</small></strong></div><div>每天固定成本<strong>3,600 <small>元</small></strong></div></div>
+    <button class="link" data-next="1">试试互动板书 <svg><use href="#right"/></svg></button>
+   </div>
   </section>
-  <section class="trial" aria-label="调整咖啡店的销量">
-    <div class="trialTitle"><h2>如果今天多卖几杯呢？</h2><p>拖动滑块，看看一天能赚多少钱。</p></div>
-    <div class="slider"><div class="figures"><label for="sales">每天销量</label><b id="quantity">350 杯</b></div>
-      <input type="range" id="sales" min="0" max="600" step="1" value="350"><div class="ticks"><span>0</span><span>600 杯</span></div>
-    </div>
-    <div class="result"><span id="kind">当天利润</span><b id="net">600 <small>元</small></b></div>
+  <section class="panel" role="tabpanel" id="panel-1" aria-labelledby="tab-1" hidden>
+   <div class="board sheet">
+    <div class="boardTop"><strong>收支与销量</strong><span><i></i>收入</span><span><i></i>总成本</span></div>
+    <svg class="graph" viewBox="0 0 500 255" role="img" aria-label="收入和总成本在日销量 300 杯时相等">
+     <path d="M57 22H468M57 106H468M57 148H468M57 190H468" class="grid"/>
+     <path d="M57 16V232H471" class="axis"/><g text-anchor="end"><text x="47" y="27">10,000</text><text x="47" y="111">6,000</text><text x="47" y="161">3,600</text><text x="47" y="236">0</text></g>
+     <path d="M57 232 467 22" class="income"/><path d="M57 156.4 467 72.4" class="expense"/>
+     <path d="M303 106v126" class="guide"/><circle cx="303" cy="106" r="5" class="point"/>
+     <text x="278" y="82">保本点</text><text x="290" y="252">300</text><text x="439" y="252">500 杯</text>
+     <g id="hair"><path d="M0 16V232"/><circle id="incPoint" r="6"/><circle id="costPoint" r="6"/></g>
+    </svg>
+    <label for="sales">每天卖出 <b id="cups"></b></label><input type="range" min="0" max="500" value="350" id="sales">
+   </div>
+   <div class="copy"><div class="tag">智能板书 <span>/</span> 盈亏平衡点</div><h2>多卖一杯，<br>利润就多 12 元。</h2>
+    <p>拖动销量滑块，观察两条线之间的距离。收入比总成本高，店里才有利润。</p>
+    <div class="profit" aria-live="polite"><div id="formula"></div><strong id="net"></strong></div>
+    <button class="link" data-next="2">听 Toko 解答疑问 <svg><use href="#right"/></svg></button>
+   </div>
   </section>
-  <details id="how">
-    <summary>如何连接授课电脑？</summary>
-    <ol><li>在授课电脑上打开「在线课堂.cmd」，保持电脑开机联网。</li>
-    <li>用手机相机扫描电脑显示的二维码，或点本页右上角「进入课堂」，填写电脑上的访问码。只有授课人可以使用这两种方式。</li>
-    <li>如果电脑重启过，请<button id="refresh">刷新课堂地址</button>。网络慢时，直接扫描电脑上的二维码。</li>
-    <li>电脑上打开「在线课件库.cmd」，可以继续使用手机上保存的课件。</li>
-    <li>在可信的家庭 Wi-Fi 下，还可以打开「同网直连.cmd」扫码连接。直连使用明文 HTTP，请勿在公共网络中使用。</li></ol>
-  </details>
+  <section class="panel" role="tabpanel" id="panel-2" aria-labelledby="tab-2" hidden>
+   <div class="sheet answer">
+    <div class="speaker"><span><img src="./teacher.webp" alt=""></span><b>Toko 老师</b><button class="sound link" data-sound="price" aria-pressed="false"><svg><use href="#listen"/></svg><span>听讲解</span></button></div>
+    <blockquote id="question"></blockquote><p id="reply" aria-live="polite"></p><small id="source"></small>
+   </div>
+   <div class="copy"><div class="tag">随堂答疑 <span>/</span> 示例问答</div><h2>没跟上？随时打断我。</h2>
+    <p>选一个问题听讲解。进入完整课堂后，还能围绕自己的课件自由追问，答疑结束接着讲。</p>
+    <div id="prompts"></div><button class="link" data-next="3">做一道随堂练习 <svg><use href="#right"/></svg></button>
+   </div>
+  </section>
+  <section class="panel" role="tabpanel" id="panel-3" aria-labelledby="tab-3" hidden>
+   <div class="sheet quiz">
+    <div class="boardTop"><b id="quizLabel">保本销量</b><span id="qCount">01 / 02</span></div>
+    <h3 id="problem"></h3>
+    <form id="exercise"><label><input id="guess" type="text" inputmode="numeric" pattern="[0-9]{1,5}" maxlength="5" required autocomplete="off" placeholder="填写销量" aria-label="答案，杯数"><span>杯</span></label>
+     <button class="btn primary">检查答案</button></form>
+    <output id="result" role="status"></output>
+    <div class="quizLinks"><button id="hint">给我一点提示</button><button class="link" id="another">换个条件 <svg><use href="#right"/></svg></button></div>
+   </div>
+   <div class="copy"><div class="tag">互动练习 <span>/</span> 管理会计</div><h2>轮到你当店长了。</h2>
+    <p>先独立算一遍。如果算错了，Toko 会根据答案给提示。再换个价格，看看自己能不能把方法用到新的情境。</p>
+    <button class="link" data-next="4">查看我的学习报告 <svg><use href="#right"/></svg></button>
+   </div>
+  </section>
+  <section class="panel" role="tabpanel" id="panel-4" aria-labelledby="tab-4" hidden>
+   <div class="sheet report">
+    <div class="boardTop"><strong>咖啡店的盈亏平衡点</strong><span>本次体验</span></div>
+    <div class="scores"><div><b id="independent">0</b>独立答对</div><div><b id="guided">0</b>提示后答对</div><div><b id="review">0</b>待复习</div></div>
+    <div id="records"></div><button id="clear">清空本次记录</button>
+   </div>
+   <div class="copy"><div class="tag">学习报告 <span>/</span> 课后回顾</div><h2>哪一步值得再练？</h2>
+    <p id="advice"></p><p class="note">练习记录仅保存在当前页面，刷新后清空。</p><button class="link" id="backQuiz">去做练习 <svg><use href="#right"/></svg></button>
+   </div>
+  </section>
+ </div>
+</section>
+
+<section id="studio" aria-labelledby="studioHeading">
+ <div class="wrap panel">
+  <div class="copy"><div class="tag">课件工坊 <span>/</span> 可编辑 PPTX</div>
+   <h2 id="studioHeading">把案例带进你的课堂</h2>
+   <p>选一个主题，翻看每一页，下载带讲稿的课件。进入完整课堂还可以导入资料，按自己的教学目标生成 4–12 页课件。</p>
+   <div class="choose"><select id="topic" aria-label="选择示例课件"><option value="coffee">咖啡店的盈亏平衡点</option><option value="choice">机会成本与沉没成本</option></select>
+   <select id="length" aria-label="页数"><option value="10">10 页</option><option value="5">5 页</option></select></div>
+   <div class="deckTools"><button id="download" class="btn primary"><svg><use href="#save"/></svg>导出 PPTX</button>
+   <a class="link" data-join href="#help">自定义主题 <svg><use href="#out"/></svg></a></div>
+   <small id="fileStatus" role="status"></small>
+  </div>
+  <div class="deckContainer">
+   <article class="slide" aria-label="课件内容预览">
+    <div class="boardTop"><b>EcoMan</b><span id="phase"></span><span id="slideNum"></span></div>
+    <div id="progress"></div>
+    <h3 id="slideTitle"></h3><p id="idea"></p><div id="example"></div>
+    <div class="discuss"><strong>想一想</strong><span id="ask"></span></div>
+   </article>
+   <div class="pageNav"><button id="prev" aria-label="上一页"><svg><use href="#right"/></svg></button><span id="pageNum" aria-live="polite"></span><button id="next" aria-label="下一页"><svg><use href="#right"/></svg></button></div>
+  </div>
+ </div>
+</section>
+<section class="wrap faq" id="help">
+ <h2>常见问题</h2>
+ <div>
+  <details><summary>手机可以直接体验吗？</summary><p>用手机浏览器打开本页，就能看示范课、听答疑、试板书和做练习。点击「进入课堂」可连接授课电脑，使用完整的数字人功能。建议用支持 WebGL 2 的浏览器，授课时横屏观看。</p></details>
+  <details><summary>完整课堂可以做什么？</summary><p>支持导入 PPTX、PDF、Word 和图片，结合经管知识库为每页准备讲稿，生成和导出课件。授课时可切换镜头、音色和语速，查看同步图解，用文字打断提问，接着从刚才的位置续讲。随堂出题、错题补讲和学习报告都可基于当前课件使用。</p></details>
+  <details><summary>授课人如何登录？</summary><p>授课人在电脑上启动 EcoMan 5.0 的「在线课堂.cmd」，手机扫描控制页二维码，或点击「进入课堂」后输入 16 位访问码。配对后可以管理在线课件库，请勿把二维码或访问码发给学生。</p></details>
+  <details><summary>授课电脑离线了怎么办？</summary><p>展示页仍可看课、答题和下载示例课件。完整课堂需要授课电脑开机、联网并保持在线课堂运行。重新开课后，入口可能需要几分钟更新。</p><button class="link" data-connect>检查连接 <svg><use href="#right"/></svg></button></details>
+ </div>
+</section>
 </main>
-<footer class="wrap">DigiHuman 数字人软件<span>Toko 课堂</span></footer>
+<footer><div class="wrap"><img src="./toko.svg?v=5#brand" height="31" width="128" alt="EcoMan"><span>数字人教学演示 · 案例数据均为教学假设</span><a href="#home">回到顶部 <svg><use href="#down"/></svg></a></div></footer>
+<dialog id="connection" aria-labelledby="connectTitle"><button class="close" aria-label="关闭"><svg><use href="#close"/></svg></button>
+ <div class="tag">ECOMAN 5.0</div><h2 id="connectTitle">连接授课电脑</h2><p id="message" role="status"></p>
+ <div class="choices"><button type="button" class="btn primary" id="retry">重新检查</button><a class="link" href="#experience">继续公开体验 <svg><use href="#right"/></svg></a></div>
+</dialog>
 </body>
 </html>
