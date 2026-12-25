@@ -2,7 +2,7 @@
 const $=id=>document.getElementById(id)
 const all=selector=>Array.from(document.querySelectorAll(selector))
 const portal='https://jiuricw.github.io'
-const linked=/^https:\/\/[a-z0-9]+(?:-[a-z0-9]+)*\.trycloudflare\.com$/
+const linked=/^https:\/\/(?:[a-z0-9]+(?:-[a-z0-9]+)*\.trycloudflare\.com|[a-z0-9]{8,40}\.app\.lhr\.life)$/
 const apiFile='https://raw.githubusercontent.com/jiuricw/toko-classroom/main/live.json'
 const dial=$('connection'),joinLinks=all('[data-join]')
 let origin='',epoch=0,checked=0,connecting=false
